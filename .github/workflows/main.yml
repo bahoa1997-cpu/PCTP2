@@ -1,0 +1,36 @@
+name: Build CAX-PCTP 360 Portable (Windows x64)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v2.2*'
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-portable:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build single-file Portable EXE
+        run: npm run build:portable
+
+      - name: Upload Portable EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: CAX-PCTP-360-v2.2-Portable-Windows-x64
+          path: dist/CAX-PCTP-360_v2.2_Portable_x64.exe
+          if-no-files-found: error
+          retention-days: 30
