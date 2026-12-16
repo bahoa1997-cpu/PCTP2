@@ -1,0 +1,31 @@
+KIỂM TRA BẢN CAX-PCTP 360 v2.1 ELECTRON SOURCE
+
+ĐÃ KIỂM TRA TRONG MÔI TRƯỜNG TẠO GÓI:
+[OK] package.json hợp lệ JSON.
+[OK] main.cjs qua kiểm tra cú pháp Node.js.
+[OK] JavaScript inline trong HTML qua kiểm tra cú pháp Node.js.
+[OK] HTML có một thẻ script; không còn thông báo yêu cầu Edge/Chrome.
+[OK] Gói có icon ICO/PNG và workflow build Windows.
+[OK] Đường dẫn BrowserProfile được đặt trước sự kiện app ready.
+[OK] Cấu hình Chromium tắt Node integration, bật contextIsolation/sandbox/webSecurity.
+[OK] CSP chặn connect-src; webRequest chặn HTTP/HTTPS/WebSocket.
+[OK] Chỉ cửa sổ xem trước blob:cax-app://app nội bộ được phép mở.
+
+CHƯA THỂ KIỂM TRA TRONG MÔI TRƯỜNG HIỆN TẠI:
+[CHƯA] Chạy Electron GUI trên Windows thực tế.
+[CHƯA] Build EXE bằng electron-builder; máy tạo gói không có Windows runner và
+       không truy cập được npm registry trong phiên này.
+[CHƯA] Kiểm tra IndexedDB/Notification/Blob preview trên máy Windows người dùng.
+[CHƯA] Kiểm tra phần mềm chống virus và code signing.
+
+CẦN KIỂM THỬ SAU KHI BUILD TRÊN WINDOWS:
+1. Chạy EXE lần đầu, tạo tài khoản quản trị và đăng nhập.
+2. Thêm dữ liệu mẫu, đóng/mở lại, xác nhận dữ liệu vẫn còn.
+3. Kiểm tra thư mục BrowserProfile được tạo cạnh EXE.
+4. Mở Edge/Chrome hệ thống, xác nhận cookies và dữ liệu của chúng không thay đổi.
+5. Mở tệp đính kèm và xác nhận cửa sổ xem trước Blob nội bộ hoạt động.
+6. Xuất Word/Excel, xác nhận hộp thoại/lưu tệp hoạt động.
+7. Tạo .caxbackup, phục hồi trong profile sạch, đối chiếu số lượng dữ liệu.
+8. Đóng ứng dụng trước khi sao chép EXE cùng BrowserProfile sang USB.
+
+LƯU Ý: Đây là gói nguồn/build; chưa phải file EXE đã chạy kiểm thử thực tế.

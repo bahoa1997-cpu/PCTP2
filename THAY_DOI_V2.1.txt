@@ -1,0 +1,29 @@
+CAX-PCTP 360 v2.1 – THAY ĐỔI SO VỚI BẢN PORTABLE V2.0
+
+1. CAX BROWSER TÍCH HỢP
+- Thay cách gọi Edge/Chrome của Windows bằng Electron tích hợp Chromium.
+- Dùng giao thức nội bộ cax-app://app với quyền standard + secure để WebCrypto và
+  IndexedDB hoạt động đúng origin và bền vững.
+- Không mở trang web ngoài; chặn HTTP, HTTPS, WebSocket và cửa sổ popup ngoài.
+- Cửa sổ xem trước tệp đính kèm Blob nội bộ vẫn được cho phép.
+
+2. PROFILE RIÊNG
+- Chromium profile đặt trong BrowserProfile cạnh EXE Portable.
+- Không đọc hoặc sửa cookies, lịch sử, cache, Local Storage, IndexedDB của Edge/Chrome.
+- Tách userData và sessionData vào các thư mục con riêng.
+
+3. HARDENING
+- nodeIntegration tắt, contextIsolation bật, sandbox bật, webSecurity bật.
+- DevTools tắt, menu tắt, không bật webview.
+- Chỉ cấp quyền Notifications; các quyền khác mặc định bị từ chối.
+- Không bật tự cập nhật hoặc đồng bộ trình duyệt.
+
+4. DỮ LIỆU VÀ TƯƠNG THÍCH
+- Giữ mô hình dữ liệu và các phân hệ v2.0; thay nhãn ứng dụng thành v2.1.
+- Profile mới không tự đọc IndexedDB của profile Edge/Chrome hoặc bản v2.0 cũ.
+- Chuyển dữ liệu qua bản sao lưu .caxbackup được mã hóa từ v2.0.
+
+5. BUILD
+- Electron 45.7.0 + Chromium 156.0.8078.129.
+- electron-builder 26.18.0, Windows x64, target portable.
+- Có BUILD_WINDOWS.cmd và GitHub Actions workflow để tạo EXE.

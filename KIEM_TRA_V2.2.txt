@@ -1,0 +1,19 @@
+KIỂM TRA BẢN CAX-PCTP 360 v2.2 ELECTRON SOURCE
+
+Các kiểm tra đã thực hiện trong môi trường phát triển:
+1. JavaScript inline trong CAX-PCTP-360.html: node --check, đạt.
+2. main.cjs: node --check, đạt.
+3. package.json: JSON parse, đạt.
+4. Cấu trúc authGate/appShell: hai vùng riêng; appShell khởi tạo hidden + inert; chuyển sang workspace sau khi xác thực thành công.
+5. Khóa phiên: xóa nội dung content/nav trước khi hiển thị lại màn hình đăng nhập.
+6. Chức năng quản trị người dùng: có giao diện admin-only, tạo tài khoản Chỉ huy/Cán bộ, chuẩn hóa và kiểm tra trùng tên đăng nhập, kiểm tra mật khẩu, liên kết cán bộ.
+7. Đặt lại mật khẩu và xóa tài khoản: yêu cầu xác thực lại mật khẩu admin; có ghi nhật ký và hoàn tác bản ghi tài khoản nếu thao tác ghi nhật ký thất bại.
+8. Quyền: không cho tạo admin phụ từ giao diện và không cho tự xóa tài khoản đang đăng nhập.
+9. ZIP: kiểm tra danh sách và CRC sau khi đóng gói, đạt.
+
+Chưa thực hiện trong môi trường này:
+- Chưa biên dịch EXE Windows vì cần tải Electron/electron-builder và chạy quy trình đóng gói Windows.
+- Chưa chạy kiểm thử GUI trực tiếp trên Windows 10/11.
+- Chưa kiểm thử migration/restore với dữ liệu nghiệp vụ thật; hãy dùng bản sao lưu và dữ liệu mẫu trước.
+
+Lưu ý: Đây là bản mã nguồn/build source. Tạo EXE bằng BUILD_WINDOWS.cmd trên Windows hoặc GitHub Actions theo README_VI.txt.

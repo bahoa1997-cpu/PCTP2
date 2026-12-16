@@ -1,0 +1,23 @@
+CAX-PCTP 360 v2.2 – THAY ĐỔI SO VỚI V2.1
+
+1. TÁCH MÀN HÌNH ĐĂNG NHẬP
+- Tách rõ màn hình khởi tạo/đăng nhập và màn hình làm việc.
+- Khu vực làm việc bị ẩn, inert và aria-hidden trước khi xác thực.
+- Khi khóa phiên, xóa nội dung đã render và điều hướng về màn hình đăng nhập.
+- Khai báo rõ xử lý thuộc tính hidden để tránh hiển thị nhầm màn hình.
+
+2. QUẢN LÝ NGƯỜI DÙNG CHO ADMIN
+- Admin tạo tài khoản Chỉ huy hoặc Cán bộ.
+- Chuẩn hóa tên đăng nhập chữ thường và kiểm tra trùng lặp.
+- Bắt buộc mật khẩu tối thiểu 12 ký tự; bắt buộc liên kết hồ sơ cán bộ với vai trò Cán bộ.
+- Admin đặt lại mật khẩu tài khoản khác sau khi xác thực lại mật khẩu admin.
+- Admin xóa tài khoản khác sau khi xác thực lại mật khẩu admin; tài khoản đang đăng nhập không thể tự xóa.
+- Không cho tạo thêm admin từ giao diện quản lý người dùng.
+- Ghi nhật ký tạo, đặt lại mật khẩu, xóa tài khoản; rollback thay đổi tài khoản nếu ghi nhật ký thất bại.
+
+3. GIỮ NGUYÊN
+- Mã hóa AES-256-GCM, PBKDF2-SHA-256, dữ liệu nhiệm vụ, địa bàn, bản đồ, báo cáo, sao lưu và CAX Browser profile riêng của v2.1.
+
+4. BUILD
+- Nâng package version lên 2.2.0.
+- Artifact: CAX-PCTP-360_v2.2_Portable_x64.exe.

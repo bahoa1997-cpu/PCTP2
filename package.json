@@ -1,0 +1,46 @@
+{
+  "name": "cax-pctp-360",
+  "version": "2.2.0",
+  "description": "CAX-PCTP 360 v2.2 – Electron/Chromium offline work console with isolated profile and admin user management",
+  "main": "main.cjs",
+  "author": "CAX-PCTP 360",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:portable": "electron-builder --win portable --x64",
+    "build:dir": "electron-builder --win dir --x64"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "vn.caxpct.360",
+    "productName": "CAX-PCTP 360",
+    "asar": true,
+    "compression": "normal",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "app/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "CAX-PCTP-360_v2.2_Portable_x64.${ext}"
+    }
+  }
+}
